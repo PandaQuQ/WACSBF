@@ -3,6 +3,7 @@ SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 function makeConfig(){
 	shell_type="$(echo $SHELL | grep -E -o '[[:alpha:]]{1,2}sh')"
 	bashrc_path=~/.bashrc
+    fish_path=~/.config/fish/config.fish
 	zshrc_path=~/.zshrc
 	bspwmrc_path=~/.config/bspwm/bspwmrc
 	sxhkdrc_path=~/.config/bspwm/sxhkdrc
@@ -13,6 +14,8 @@ function makeConfig(){
 		echo "alias wacsbf='sh \$HOME/.config/bspwm/scripts/WACSBF'" >> $zshrc_path
 	elif [ -n "`$SHELL -c 'echo $BASH_VERSION'`" ]; then
 		echo "alias wacsbf='sh \$HOME/.config/bspwm/scripts/WACSBF'" >> $zshrc_path
+    elif [ -n "`$SHELL -c 'echo $FISH_VERSION'`" ]; then
+        echo "alias wacsbg 'sh \$HOME/.config/bspwm/scripts/WACSBF'" >> $fish_path
 	else
 	    echo "unsupported shell type"
 	    exit
